@@ -40,7 +40,7 @@ registerRoute(
   async ({ request }) => {
     try {
       const response = await fetch(request)
-      if (response.ok) return response
+      if (response.ok || response.type === 'opaqueredirect') return response
     } catch {}
     return (await matchPrecache('index.html')) || Response.error()
   }

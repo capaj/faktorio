@@ -37,6 +37,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Build blog
+        run: pnpm --filter faktorio-blog build
+
       - name: Test
         run: pnpm test
 

@@ -38,6 +38,12 @@ export function Footer() {
         </a>
       </div>
       <div className="container flex flex-col md:flex-row items-center justify-center md:gap-4 px-4 text-center md:px-6">
+        <a
+          className="inline-flex h-9 items-center px-4 text-sm font-semibold underline underline-offset-2 hover:underline-dotted"
+          href="https://blog.faktorio.cz/"
+        >
+          Blog
+        </a>
         <ButtonLink
           className="text-sm font-semibold underline underline-offset-2 hover:underline-dotted transition-colors"
           href="/privacy"

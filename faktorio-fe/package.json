@@ -86,8 +86,6 @@
     "@vitejs/plugin-react-swc": "^4.3.3",
     "autoprefixer": "^10.7.0",
     "drizzle-kit": "^0.31.11",
-    "gray-matter": "^4.0.3",
-    "marked": "^18.2.1",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",

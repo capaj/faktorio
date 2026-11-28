@@ -1,10 +1,10 @@
 ---
 title: Local-first fakturační platforma
 date: 2025-04-18
-image: ../../../images/cfdeaa7e66634251023815c5ddd3920444fb9cce31cb925474f03a417f79e206.png
+description: Jak funguje fakturace s lokální databází v prohlížeči a co nabízí režim bez účtu.
 ---
 
-![Local-first databáze ve Faktoriu](../../../images/cfdeaa7e66634251023815c5ddd3920444fb9cce31cb925474f03a417f79e206.png)
+![Local-first databáze ve Faktoriu](../../assets/posts/local-first.webp)
 
 Jsme rádi, že můžeme představit novou funkcionalitu, která posouvá Faktorio na další úroveň - **režim local-first**. Tento režim vám umožní používat Faktorio plně lokálně, přímo ve vašem prohlížeči, bez nutnosti připojení k internetu nebo vytváření účtu.
 

@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets'
+import { getCollection, getEntry } from 'astro:content'
+import invoice from '../assets/invoice.webp'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import { postDate } from '../lib/date'
+
+const featured = await getEntry('posts', 'fakturacni-nastroje-zdarma')
+if (!featured) throw new Error('Featured blog post is missing')
+const posts = (await getCollection('posts', (post) => post.id !== featured.id))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const description = 'Praktické návody k fakturaci a novinky z Faktoria.'
+---
+
+<SiteLayout title="Blog Faktoria" description={description}>
+  <div class="site-width pb-18 sm:pb-24">
+    <div class="py-11 sm:py-17">
+      <h1 class="font-display text-[clamp(3.5rem,8vw,6rem)] leading-[0.95] tracking-[-0.052em]">Blog Faktoria</h1>
+      <p class="mt-4 text-base text-muted sm:text-lg">{description}</p>
+    </div>
+
+    <article class="group relative grid overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-[1.08fr_1fr]">
+      <div class="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12 lg:px-12">
+        <time class="text-sm font-medium text-muted" datetime={featured.data.date.toISOString()}>{postDate.format(featured.data.date)}</time>
+        <h2 class="mt-5 max-w-lg font-display text-[clamp(2.55rem,5vw,4rem)] leading-[0.98] tracking-[-0.04em]">
+          <a href={`/${featured.id}`} class="after:absolute after:inset-0 after:z-10 group-hover:text-green">
+            {featured.data.title}
+          </a>
+        </h2>
+        <p class="mt-5 max-w-md leading-relaxed text-muted">{featured.data.description}</p>
+        <span class="mt-7 inline-flex items-center gap-2 font-bold text-green" aria-hidden="true">Číst článek <span class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span></span>
+      </div>
+      <div class="feature-art relative isolate grid min-h-64 place-items-center overflow-hidden sm:min-h-76 md:min-h-105">
+        <div class="feature-invoice absolute top-[14%] aspect-[4/5] w-[70%] max-w-90 overflow-hidden rounded-lg bg-white">
+          <Image
+            src={invoice}
+            alt="Ukázka české faktury z Faktoria s platebním QR kódem"
+            widths={[400, 720, 1000]}
+            sizes="(min-width: 768px) 700px, 135vw"
+            class="absolute -top-[20%] -left-[46.5%] h-auto w-[193%] max-w-none"
+            priority
+          />
+        </div>
+      </div>
+    </article>
+
+    <section class="mt-14 sm:mt-20" aria-labelledby="dalsi-clanky">
+      <h2 id="dalsi-clanky" class="font-display text-4xl tracking-tight sm:text-5xl">Další články</h2>
+      <ul class="mt-6 grid gap-x-9 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map(({ id, data }) => (
+          <li class="group relative border-t border-line py-6 sm:py-8">
+            <article>
+              <time class="text-sm text-muted" datetime={data.date.toISOString()}>{postDate.format(data.date)}</time>
+              <h3 class="mt-3 font-display text-3xl leading-tight tracking-tight">
+                <a href={`/${id}`} class="after:absolute after:inset-0 group-hover:text-green">{data.title}</a>
+              </h3>
+              <p class="mt-2 max-w-prose text-sm leading-relaxed text-muted">{data.description}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .feature-art {
+    background: radial-gradient(ellipse at 20% 10%, #dcebd8, #acc9b6);
+  }
+
+  .feature-invoice {
+    transform: rotate(-8deg);
+    box-shadow: 0 18px 48px rgb(19 51 39 / 20%);
+  }
+</style>

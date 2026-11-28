@@ -23,7 +23,7 @@ test('restores an unfinished received invoice after navigation', async ({
     )
   })
 
-  await page.route('**/trpc/receivedInvoices.list**', async (route) => {
+  await page.route('**/trpc/{receivedInvoices.list,contacts.all}**', async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -42,8 +42,8 @@ test('restores an unfinished received invoice after navigation', async ({
     .fill('DRAFT-2026-42')
   await page.getByRole('spinbutton', { name: 'Celkem s DPH *' }).fill('1250')
 
-  await page.getByRole('link', { name: 'Blog', exact: true }).first().click()
-  await expect(page).toHaveURL(`${url}/blog`)
+  await page.getByRole('link', { name: 'Kontakty', exact: true }).click()
+  await expect(page).toHaveURL(`${url}/contacts`)
   await page.getByRole('link', { name: 'Přijaté', exact: true }).click()
 
   await expect(

@@ -1,6 +1,7 @@
 ---
 title: Zapomněl jsem zahrnout fakturu do daňového přiznání, jak to opravit?
 date: 2025-02-12
+description: Postup autora při doplnění zapomenuté faktury do přiznání k DPH a kontrolního hlášení.
 ---
 
 Mně osobně se to stalo několikrát, a když se mi to stalo teď nedávno, tak mě to motivovalo napsat tento článek, protože postup opravdu není jednoduchý, jak by se zdálo.
@@ -18,22 +19,22 @@ Není tam uvedena lhůta. Tato lhůta je stanovena zákonem, a to na 17 dní.
 ### Formulář DPH
 
 Vyplňte přiznání DPH jako dodatečné opravné.  
-![picture 0](../../../images/9cd417b5f618ae9d62b11e2bd8369196fdc22003c16094412aa05abb15c7cb92.png)
+![Volba dodatečného opravného přiznání k DPH](../../assets/posts/dph-dodatecne-opravne.webp)
 
-Tedy uvedete na řádek 1 částku jen ze zapomenuté faktury a
-![picture 1](../../../images/e05a4660497dc8efbbafece27442cb58b2c5c6b2f39ba2fddd9402f15f33b6f9.png)  
-její DPH.
+Tedy uvedete na řádek 1 částku jen ze zapomenuté faktury a její DPH.
+
+![Řádek 1 přiznání k DPH pro základ a výši daně](../../assets/posts/dph-radek-1.webp)
 
 ### Formulář kontrolního přiznání
 
 Uplynul termín pro podání přiznání?
 Vyplňte přiznání DPH jako následné.
 
-![picture 2](../../../images/8b991db62a57051a3357048d072a297404315b17345a87e857256d60a21ce05b.png)
+![Volba následného kontrolního hlášení](../../assets/posts/nasledne-kontrolni-hlaseni.webp)
 
 V opačném případě vyplňte přiznání DPH jako řádné opravné.
 
-Nezapomeňte vyplnit číslo výzvy z pdfka s výzvou od správy daní: ![picture 3](../../../images/b7118a493a4b7c06dc4a6bde92f0ab901f6673dd4e88a1cbe209bbd8af75e1a8.png)
+Nezapomeňte vyplnit číslo výzvy z pdfka s výzvou od správy daní: ![Pole pro číslo jednací výzvy v kontrolním hlášení](../../assets/posts/cislo-vyzvy.webp)
 
 Tady musíte uvést všechny faktury, které jste vydali znovu. Tedy i ty zapomenuté.
 

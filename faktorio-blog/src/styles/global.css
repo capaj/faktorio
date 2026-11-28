@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f8f8f2;
+  --color-ink: #181f1a;
+  --color-muted: #525e55;
+  --color-green: #285f43;
+  --color-line: #dce1d7;
+  --color-wash: #edf2e9;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Newsreader Variable', Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-green;
+  }
+}
+
+@layer components {
+  .site-width {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .reading-width,
+  .article-content > * {
+    @apply mx-auto max-w-[44rem];
+  }
+
+  .article-content {
+    @apply space-y-5 text-[1.0625rem] leading-relaxed text-muted sm:text-lg;
+    overflow-wrap: break-word;
+  }
+
+  .article-content h2,
+  .article-content h3 {
+    @apply scroll-mt-6 font-display leading-tight tracking-tight text-ink;
+  }
+
+  .article-content h2 {
+    @apply mt-11 text-4xl;
+  }
+
+  .article-content h3 {
+    @apply mt-7 text-2xl;
+  }
+
+  .article-content a {
+    @apply font-medium text-green underline decoration-green/35 underline-offset-3 hover:decoration-green;
+  }
+
+  .article-content strong {
+    @apply font-bold text-ink;
+  }
+
+  .article-content ul,
+  .article-content ol {
+    @apply space-y-2 pl-6;
+  }
+
+  .article-content ul {
+    @apply list-disc;
+  }
+
+  .article-content ol {
+    @apply list-decimal;
+  }
+
+  .article-content blockquote {
+    @apply border-l-2 border-green bg-wash px-5 py-3;
+  }
+
+  .article-content img {
+    @apply h-auto max-w-full rounded-lg border border-line;
+  }
+
+  .article-content .table-scroll {
+    @apply max-w-5xl overflow-x-auto rounded-xl border border-line bg-white;
+  }
+
+  .article-content table {
+    @apply w-full min-w-[42rem] border-collapse text-left text-sm leading-snug;
+  }
+
+  .article-content th,
+  .article-content td {
+    @apply border-b border-line px-4 py-3 align-top;
+  }
+
+  .article-content th {
+    @apply font-semibold text-ink;
+  }
+
+  .article-content thead {
+    @apply bg-wash;
+  }
+
+  .article-content tr > :first-child {
+    @apply sticky left-0 min-w-32 bg-white;
+    box-shadow: 1px 0 var(--color-line);
+  }
+
+  .article-content thead th:first-child {
+    @apply bg-wash;
+  }
+
+  .article-content td:nth-child(2) {
+    @apply bg-paper text-ink;
+  }
+
+  .article-content tbody tr:last-child > * {
+    @apply border-b-0;
+  }
+}

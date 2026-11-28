@@ -1,0 +1,38 @@
+name: Deploy Blog
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'faktorio-blog/**'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/deploy-blog.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-blog-production
+
+jobs:
+  deploy-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build blog
+        run: pnpm --filter faktorio-blog build
+
+      - name: Deploy blog to Cloudflare
+        run: pnpm --filter faktorio-blog run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

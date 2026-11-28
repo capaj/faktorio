@@ -8,6 +8,17 @@ Monorepo containing BE and FE for faktorio.cz app. A free open source app for in
 
 - generate invoice PDF
 
+## Blog
+
+[Blog Faktoria](https://blog.faktorio.cz/) is the Astro workspace `faktorio-blog`. Add posts as Markdown files in `faktorio-blog/src/content/posts` with a title, description and publication date. The filename becomes the URL slug.
+
+```sh
+pnpm dev:blog
+pnpm --filter faktorio-blog build
+```
+
+The **Deploy Blog** GitHub Actions workflow publishes the static build to Cloudflare Workers using the repository's Cloudflare secrets. To deploy manually, build the blog and run `pnpm --filter faktorio-blog run deploy` with Wrangler authenticated. The custom domain is set in `faktorio-blog/wrangler.jsonc`.
+
 ## Shared invoices
 
 Public URL format: https://faktorio.cz/shared-invoice/:invoiceShareId

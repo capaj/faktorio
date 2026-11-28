@@ -1,0 +1,4 @@
+/blog https://blog.faktorio.cz/ 301
+/blog/ https://blog.faktorio.cz/ 301
+/blog/index.html https://blog.faktorio.cz/ 301
+/blog/* https://blog.faktorio.cz/:splat 301

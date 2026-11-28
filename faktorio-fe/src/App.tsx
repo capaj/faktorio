@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense } from 'react'
 import { ThemeProvider } from 'next-themes'
 import { Route, Switch } from 'wouter'
 // Create Document Component
@@ -25,12 +25,6 @@ const PrivacyPage = lazy(() =>
 const TermsOfServicePage = lazy(() =>
   import('./pages/TermsOfService').then((m) => ({ default: m.TermsOfServicePage }))
 )
-const BlogIndex = lazy(() =>
-  import('./pages/blog/BlogIndex').then((m) => ({ default: m.BlogIndex }))
-)
-const BlogPost = lazy(() =>
-  import('./pages/blog/BlogPost').then((m) => ({ default: m.BlogPost }))
-)
 const LoginPage = lazy(() =>
   import('./pages/LoginPage').then((m) => ({ default: m.LoginPage }))
 )
@@ -54,23 +48,9 @@ const SharedInvoicePage = lazy(() =>
 )
 import type { UserSelectType } from 'faktorio-db/schema'
 
-interface BlogPost {
-  slug: string
-  title: string
-  date: string
-  excerpt: string
-}
-
 function AppContent() {
   const { isLoaded } = useUser()
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const { isSignedIn } = useAuth()
-
-  useEffect(() => {
-    fetch('/blog-content/index.json')
-      .then((res) => res.json())
-      .then((data) => setBlogPosts(data))
-  }, [])
 
   if (!isLoaded) {
     return <SpinnerContainer loading={true} />
@@ -97,12 +77,6 @@ function AppContent() {
                     component={RequestPasswordResetPage}
                   />
                   <Route path="/reset-password" component={ResetPasswordPage} />
-                  <Route path="/blog">
-                    {() => <BlogIndex posts={blogPosts} />}
-                  </Route>
-                  <Route path="/blog/:slug">
-                    {(params) => <BlogPost slug={params.slug} />}
-                  </Route>
                   <Route path="/manifest">{() => <ManifestPage />}</Route>
                   <Route path="/privacy">{() => <PrivacyPage />}</Route>
                   <Route path="/terms-of-service">

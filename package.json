@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": [
     "faktorio-api",
+    "faktorio-blog",
     "faktorio-fe",
     "faktorio-db",
     "faktorio-public-api"
@@ -20,6 +21,7 @@
   "packageManager": "pnpm@12.21.0",
   "scripts": {
     "dev:fe": "cd faktorio-fe && pnpm dev",
+    "dev:blog": "pnpm --filter faktorio-blog dev",
     "dev:api": "cd faktorio-api && pnpm dev",
     "dev:e2e:api": "cd faktorio-api && pnpm dev:e2e",
     "dev:e2e:sqld": "cd faktorio-db && pnpm start-sqld",

@@ -1,5 +1,6 @@
 packages:
   - 'faktorio-api/**'
+  - 'faktorio-blog'
   - 'faktorio-fe/**'
   - 'faktorio-shared/**'
   - 'faktorio-db/**'

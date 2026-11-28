@@ -1,31 +1,8 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/blog/*"],
+  "exclude": [],
   "routes": [
-    {
-      "src": "^/blog/?$",
-      "dest": "/blog/index.html"
-    },
-    {
-      "src": "^/blog/([^/]+)/?$",
-      "dest": "/blog/$1.html"
-    },
-    {
-      "src": "/blog-content/.*",
-      "headers": {
-        "Cache-Control": "public, max-age=86400",
-        "Content-Type": "application/json"
-      }
-    },
-    {
-      "src": "^/blog-content/(.*)$",
-      "dest": "/blog-content/$1",
-      "headers": {
-        "Cache-Control": "public, max-age=86400",
-        "Content-Type": "application/json"
-      }
-    },
     {
       "src": "^/assets/.*\\.(js|css|woff2?|eot|ttf|otf)$",
       "headers": {
@@ -43,10 +20,6 @@
       "headers": {
         "Cache-Control": "public, max-age=86400"
       }
-    },
-    {
-      "src": "^/blog/.*",
-      "dest": "/blog/index.html"
     },
     {
       "src": ".*",

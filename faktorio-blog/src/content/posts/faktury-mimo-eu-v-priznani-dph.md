@@ -1,6 +1,7 @@
 ---
 title: Faktury mimo EU nově správně v XML přiznání k DPH
 date: 2026-07-23
+description: Jak Faktorio zahrnuje služby pro firemní zákazníky mimo EU do XML přiznání k DPH.
 ---
 
 Faktorio nově zahrnuje faktury za služby poskytnuté firemním zákazníkům mimo Evropskou unii do XML přiznání k DPH. Typickým příkladem je český programátor, který fakturuje vývoj softwaru společnosti se sídlem v USA.

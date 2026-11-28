@@ -1,9 +1,10 @@
 ---
 title: Velikonoční nadílka faktorio
 date: 2025-04-22
+description: Přijaté faktury, rozpoznávání údajů z dokladů a XML exporty pro finanční úřad.
 ---
 
-# Nové funkcionality
+## Nové funkcionality
 
 Pokud jste na velikonoce nedostali žádnou nadílku, nezoufejte-faktorio naděluje tento rok všem bez rozdílu pohlaví.
 V repozitáři bylo hodně rušno, takže máme několik nových funkcionalit:
@@ -14,11 +15,11 @@ V repozitáři bylo hodně rušno, takže máme několik nových funkcionalit:
 
 ## Přijaté faktury
 
-![picture 1](../../../images/25efe719b02c89126bb5374bd8fb9b2d2f13653a3f39853fdced70d59d55d951.png)
+![Přehled přijatých faktur a tlačítko pro přidání dokladu](../../assets/posts/prijate-faktury.webp)
 
 Přijaté faktury můžete přidávat ve formátech PDF, JPG a PNG. Pokud je to možné, tak se data z obrázku automaticky rozpoznají a ihned doplní do formuláře.
 Samozřejmě můžete přidat i ručně bez pomoci LLM umělé inteligence, kde jen vyplníte formulář a stisknete tlačítko "Uložit":
-![picture 2](../../../images/07531f5944baa9491c47fd98e5ebacdfb79c2bfa68ed31b7d400108792dc24da.png)
+![Formulář pro ruční zadání přijaté faktury](../../assets/posts/formular-prijate-faktury.webp)
 
 ## XML exporty
 
@@ -31,7 +32,7 @@ Podporujeme všechny tři podání, které finanční úřad vyžaduje:
 
 Všechny tři exportujete odsud:
 
-![picture 0](../../../images/c3fcbabcb0597bbbf9754f0c851881e20057c041322407276aa2e6941dba39dd.png)
+![Výběr období a druhu XML exportu ve Faktoriu](../../assets/posts/xml-exporty.webp)
 
 Defaultně se používá čtvrtletní kadence, ale můžete si vybrat i měsíční.
 Stačí jen potvrdit, že jste srozuměni s tím, že tato funkcionalita je experimentální a může obsahovat chyby.

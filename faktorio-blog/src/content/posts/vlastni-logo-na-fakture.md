@@ -1,10 +1,10 @@
 ---
 title: Vlastní logo na faktuře
 date: 2026-04-26
-image: ../../../images/custom-logo-invoice-tesla.png
+description: Kam nahrát vlastní firemní logo a jak se zobrazí na fakturách ve Faktoriu.
 ---
 
-![Faktura s vlastním Tesla logem](../../../images/custom-logo-invoice-tesla.png)
+![Faktura s vlastním Tesla logem](../../assets/posts/vlastni-logo.webp)
 
 Faktorio nově umí přidat do PDF faktury vlastní firemní logo. Díky tomu může být každý vystavený doklad vizuálně sladěný s vaší značkou, aniž byste museli fakturu upravovat mimo aplikaci.
 

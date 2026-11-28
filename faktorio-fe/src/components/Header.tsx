@@ -30,6 +30,8 @@ import {
   DropdownMenuTrigger
 } from '../components/ui/dropdown-menu'
 
+const blogUrl = 'https://blog.faktorio.cz/'
+
 export const Header = () => {
   const { isSignedIn, user, logout } = useAuth()
   const { activeDbName } = useDb()
@@ -138,10 +140,16 @@ export const Header = () => {
           <MountainIcon className="h-6 w-6" />
           <span className="sr-only">Faktorio</span>
         </ButtonLink>
-        <ButtonLink href="/blog" className="hidden md:flex items-center gap-2">
-          <BookOpen className="h-4 w-4" />
-          Blog
-        </ButtonLink>
+        <Button
+          asChild
+          variant="link"
+          className="hidden md:flex items-center gap-2"
+        >
+          <a href={blogUrl}>
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            Blog
+          </a>
+        </Button>
       </div>
 
       <nav className="ml-auto flex gap-4 sm:gap-6 items-center">
@@ -175,14 +183,16 @@ export const Header = () => {
                     }
                   }}
                 >
-                  <ButtonLink
+                  <Button
+                    asChild
                     variant="ghost"
                     className={mobileMenuButtonClass}
-                    href="/blog"
                   >
-                    <BookOpen className="mr-2 h-4 w-4" />
-                    Blog
-                  </ButtonLink>
+                    <a href={blogUrl}>
+                      <BookOpen className="mr-2 h-4 w-4" aria-hidden="true" />
+                      Blog
+                    </a>
+                  </Button>
                   <ButtonLink
                     variant="ghost"
                     className={mobileMenuButtonClass}

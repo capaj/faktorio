@@ -72,6 +72,12 @@ test.beforeAll(async () => {
   server = createServer((request, response) => {
     const url = new URL(request.url!, origin)
     let resource = url.pathname
+    if (resource === '/blog/welcome-to-faktorio') {
+      response.writeHead(301, { Location: '/probe.html' })
+      response.end()
+      return
+    }
+
     if (resource === '/') {
       if (staleResponses > 0) {
         staleResponses--
@@ -135,6 +141,19 @@ test.afterAll(async () => {
     server.close((error) => (error ? reject(error) : resolve()))
     server.closeAllConnections()
   })
+})
+
+test('follows legacy blog redirects with the service worker active', async ({
+  page
+}) => {
+  await page.goto(origin)
+  await expect
+    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
+    .toBe(true)
+
+  await page.goto(`${origin}/blog/welcome-to-faktorio`)
+  await expect(page).toHaveURL(`${origin}/probe.html`)
+  await expect(page).toHaveTitle('Cache setup')
 })
 
 test('updates to matching assets after activation and preserves local data', async ({

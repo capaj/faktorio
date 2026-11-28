@@ -1,0 +1,50 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import { postDate } from '../lib/date'
+
+export async function getStaticPaths() {
+  return (await getCollection('posts')).map((post) => ({
+    params: { slug: post.id },
+    props: { post }
+  }))
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>
+}
+
+const { post } = Astro.props
+const { title, description, date } = post.data
+const { Content, headings } = await render(post)
+const sections = headings.filter(({ depth }) => depth === 2)
+---
+
+<SiteLayout title={`${title} | Blog Faktoria`} description={description} publishedAt={date}>
+  <article class="site-width py-9 sm:py-14">
+    <header class="reading-width">
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-green hover:underline">
+        <span aria-hidden="true">←</span> Všechny články
+      </a>
+      <p class="mt-9 text-sm text-muted">
+        <time datetime={date.toISOString()}>{postDate.format(date)}</time>
+      </p>
+      <h1 class="mt-4 font-display text-[clamp(2.9rem,7vw,5.1rem)] leading-none tracking-[-0.045em] text-balance">{title}</h1>
+    </header>
+
+    {sections.length >= 3 && (
+      <nav class="reading-width mt-8 rounded-2xl border border-line bg-wash px-5 py-4" aria-labelledby="obsah-clanku">
+        <h2 id="obsah-clanku" class="font-bold">Obsah článku</h2>
+        <ul class="mt-2 space-y-1">
+          {sections.map(({ slug, text }) => (
+            <li><a href={`#${slug}`} class="text-sm text-green underline decoration-green/35 underline-offset-3 hover:decoration-green">{text}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <div class="article-content mt-8 border-t border-line pt-8 pb-4">
+      <Content />
+    </div>
+  </article>
+</SiteLayout>
