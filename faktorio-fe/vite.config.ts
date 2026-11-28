@@ -93,6 +93,7 @@ function prerenderLandingPage(): Plugin {
           // so the bundle never competes with it; links and content work without it. Without
           // prerendered content (other routes, signed-in visitors) it loads immediately. The
           // modulepreload links move into the loader so they follow the same timing.
+          // Browsers with WebMCP start immediately so tool discovery can run on load.
           .replace(
             /\s*<link rel="modulepreload" crossorigin href="[^"]+">/g,
             ''
@@ -111,7 +112,10 @@ function prerenderLandingPage(): Plugin {
         }
         import('${src}')
       }
-      if (document.getElementById('root').childElementCount && 'PerformanceObserver' in window) {
+      const modelContext = document.modelContext ?? navigator.modelContext
+      if (typeof modelContext?.registerTool === 'function') {
+        start()
+      } else if (document.getElementById('root').childElementCount && 'PerformanceObserver' in window) {
         let started = false
         const once = () => started || ((started = true), start())
         new PerformanceObserver(once).observe({ type: 'largest-contentful-paint', buffered: true })
