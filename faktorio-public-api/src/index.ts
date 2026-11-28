@@ -52,6 +52,19 @@ type WorkerEnv = {
 
 export default {
   async fetch(request, env: WorkerEnv) {
+    const pathname = new URL(request.url).pathname
+    if (pathname === '/health') {
+      const headers = {
+        'Cache-Control': 'no-store',
+        'Content-Type': 'application/json'
+      }
+      if (request.method === 'HEAD') return new Response(null, { headers })
+      if (request.method === 'GET') {
+        return Response.json({ status: 'ok' }, { headers })
+      }
+      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
+    }
+
     if (!dbInstance) {
       const client: LibsqlClient = createClient({
         url: env.TURSO_DATABASE_URL,
@@ -60,7 +73,6 @@ export default {
       dbInstance = drizzle(client)
     }
 
-    const pathname = new URL(request.url).pathname
     const isDocRoute = ['/swagger', '/swagger/json'].includes(pathname)
     const isSharedInvoiceRoute = pathname.startsWith('/shared-invoice/')
     const apiKey =

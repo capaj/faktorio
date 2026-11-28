@@ -1,0 +1,13 @@
+{
+  "serverInfo": {
+    "name": "cz.faktorio/discovery",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://faktorio.cz/mcp"
+  },
+  "capabilities": {
+    "tools": {}
+  }
+}

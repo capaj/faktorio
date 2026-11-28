@@ -2,8 +2,44 @@ import { createServer, defineConfig, Plugin } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import react from '@vitejs/plugin-react-swc'
+import { NodeHtmlMarkdown } from 'node-html-markdown'
+import { createHash } from 'node:crypto'
 import path from 'path'
 import fs from 'fs'
+
+function agentSkillsIndex(): Plugin {
+  return {
+    name: 'agent-skills-index',
+    apply: 'build',
+    generateBundle() {
+      const name = 'faktorio-api'
+      const url = `/.well-known/agent-skills/${name}/SKILL.md`
+      const file = path.join(import.meta.dirname, 'public', url)
+      this.addWatchFile(file)
+      const skill = fs.readFileSync(file)
+      const description = skill.toString('utf8').match(/^description: (.+)$/m)?.[1]
+      if (!description) this.error(`Missing description in ${url}`)
+
+      const index = {
+        $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+        skills: [
+          {
+            name,
+            type: 'skill-md',
+            description,
+            url,
+            digest: `sha256:${createHash('sha256').update(skill).digest('hex')}`
+          }
+        ]
+      }
+      this.emitFile({
+        type: 'asset',
+        fileName: '.well-known/agent-skills/index.json',
+        source: `${JSON.stringify(index, null, 2)}\n`
+      })
+    }
+  }
+}
 
 // Renders the signed-out landing page into index.html, so the first paint does not wait
 // for the JavaScript bundle (FCP/LCP) and crawlers get real content. index.html is also the
@@ -41,11 +77,17 @@ function prerenderLandingPage(): Plugin {
             /<link rel="modulepreload" crossorigin href="([^"]+)">/g
           )
         ].map((match) => match[1])
+        const landing = render('/')
+        this.emitFile({
+          type: 'asset',
+          fileName: 'index.md',
+          source: `${NodeHtmlMarkdown.translate(landing, { ignore: ['svg'] })}\n`
+        })
 
         page.source = html
           .replace(
             '<div id="root"></div>',
-            `<div id="root">${render('/')}</div>`
+            `<div id="root">${landing}</div>`
           )
           // Load the app only after the prerendered page has painted its main content (LCP),
           // so the bundle never competes with it; links and content work without it. Without
@@ -147,6 +189,7 @@ export default defineConfig({
     },
     react(),
     tailwindcss(),
+    agentSkillsIndex(),
     prerenderLandingPage()
   ],
   server: {

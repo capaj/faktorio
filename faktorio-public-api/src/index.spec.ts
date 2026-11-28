@@ -5,6 +5,17 @@ import { seedDb, TEST_API_TOKEN, TEST_SHARE_ID } from '../scripts/seed'
 // For now, you'll need to do something like this to get a correctly-typed `Request`.
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>
 
+it('reports API health without a token or database connection', async () => {
+  const response = await worker.fetch(
+    new IncomingRequest('http://faktorio.cz/health'),
+    { TURSO_DATABASE_URL: 'unused' }
+  )
+
+  expect(response.status).toBe(200)
+  expect(response.headers.get('Cache-Control')).toBe('no-store')
+  expect(await response.json()).toEqual({ status: 'ok' })
+})
+
 describe('Public API', () => {
   beforeAll(async () => {
     await seedDb()

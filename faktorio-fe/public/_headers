@@ -1,0 +1,21 @@
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Content-Language: cs
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+  Access-Control-Allow-Origin: *
+
+/.well-known/ai-catalog.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/*
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/faktorio-api/SKILL.md
+  Content-Type: text/markdown; charset=utf-8
+
+/mcp/server-card
+  Content-Type: application/mcp-server-card+json
+  Access-Control-Allow-Origin: *

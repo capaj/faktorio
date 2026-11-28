@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Link } from 'wouter'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -11,6 +12,7 @@ import { trpcClient } from '@/lib/trpcClient'
 import { FeatureComparison } from '@/components/FeatureComparison'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
 import { GithubIcon, XIcon } from './Icons'
+import { registerFaktorioWebMcp } from '@/lib/webMcp'
 
 // Responsive WebP versions of /faktura.png (1904×1935)
 const invoicePreview = {
@@ -23,6 +25,7 @@ const invoicePreview = {
 }
 
 export const LandingPage = () => {
+  useEffect(registerFaktorioWebMcp, [])
   const { data: systemStats } = trpcClient.systemStats.useQuery(undefined, {
     staleTime: 24 * 60 * 60 * 1000 // 24 hours
   })

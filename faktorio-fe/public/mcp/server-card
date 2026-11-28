@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "cz.faktorio/discovery",
+  "title": "Faktorio",
+  "version": "1.0.0",
+  "description": "Find public Faktorio resources for invoicing, local databases, VAT exports, and API integration.",
+  "websiteUrl": "https://faktorio.cz/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://faktorio.cz/mcp"
+    }
+  ]
+}

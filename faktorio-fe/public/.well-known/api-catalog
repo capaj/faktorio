@@ -1,0 +1,10 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.faktorio.cz/",
+      "service-desc": [{ "href": "https://api.faktorio.cz/swagger/json" }],
+      "service-doc": [{ "href": "https://api.faktorio.cz/swagger" }],
+      "status": [{ "href": "https://api.faktorio.cz/health" }]
+    }
+  ]
+}

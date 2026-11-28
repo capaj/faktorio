@@ -24,6 +24,6 @@
     // "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"],
+  "include": ["src", "functions", "public/.well-known/mcp/server-card.json"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

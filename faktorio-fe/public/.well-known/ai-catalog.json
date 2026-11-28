@@ -1,0 +1,41 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Faktorio",
+    "identifier": "faktorio.cz"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:faktorio.cz:mcp:discovery",
+      "displayName": "Faktorio resource discovery",
+      "type": "application/mcp-server-card+json",
+      "url": "https://faktorio.cz/mcp/server-card",
+      "representativeQueries": [
+        "How can I start invoicing with Faktorio?",
+        "How do I run Faktorio with a local database?",
+        "Where can I find Faktorio's VAT export instructions?"
+      ]
+    },
+    {
+      "identifier": "urn:air:faktorio.cz:api:invoices",
+      "displayName": "Faktorio Public API OpenAPI schema",
+      "type": "application/json",
+      "url": "https://api.faktorio.cz/swagger/json",
+      "representativeQueries": [
+        "How do I list issued invoices through the Faktorio API?",
+        "What fields are required to create a received invoice in Faktorio?",
+        "Where is the OpenAPI schema for Faktorio's invoice endpoints?"
+      ]
+    },
+    {
+      "identifier": "urn:air:faktorio.cz:skill:api-integration",
+      "displayName": "Faktorio API integration skill",
+      "type": "text/markdown",
+      "url": "https://faktorio.cz/.well-known/agent-skills/faktorio-api/SKILL.md",
+      "representativeQueries": [
+        "How do I authenticate to the Faktorio Public API?",
+        "How do I make my first Faktorio API request?"
+      ]
+    }
+  ]
+}
