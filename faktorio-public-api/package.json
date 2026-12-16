@@ -13,12 +13,12 @@
     "bump": "npm-check-updates -u"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@cloudflare/vitest-pool-workers": "^0.23.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
-    "vitest": "~5.1.1",
-    "wrangler": "^4.166.0"
+    "vitest": "~5.1.2",
+    "wrangler": "^4.174.0"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.3",

@@ -5,7 +5,7 @@ import {
   generateToken,
   JWT_EXPIRATION
 } from './jwtUtils'
-import jwt, { type JwtPayload } from '@tsndr/cloudflare-worker-jwt'
+import jwt from '@tsndr/cloudflare-worker-jwt'
 
 describe('JWT Utilities', () => {
   const mockSecret = 'test-secret'
@@ -20,13 +20,7 @@ describe('JWT Utilities', () => {
     updatedAt: new Date('2023-01-01')
   }
 
-  // Define the expected payload type
-  type UserPayload = JwtPayload & {
-    payload: {
-      user: typeof mockUser
-      exp?: number
-    }
-  }
+  type UserPayload = { user: typeof mockUser }
 
   beforeEach(() => {
     vi.resetAllMocks()
@@ -55,11 +49,18 @@ describe('JWT Utilities', () => {
       expect(result).toBeNull()
     })
 
-    it('should return null when exception occurs', async () => {
-      const invalidToken = 'not.a.valid.token'
+    it('should return null when token is malformed', async () => {
+      const result = await verifyAndDecodeToken('not.a.valid.token', mockSecret)
+
+      expect(result).toBeNull()
+    })
+
+    it('should return null and log when verification throws', async () => {
+      const token = await jwt.sign({ user: mockUser }, mockSecret)
       const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
-      const result = await verifyAndDecodeToken(invalidToken, mockSecret)
+      // v4 throws on misconfiguration, e.g. a missing secret
+      const result = await verifyAndDecodeToken(token, '')
 
       expect(consoleSpy).toHaveBeenCalled()
       expect(result).toBeNull()
@@ -107,7 +108,7 @@ describe('JWT Utilities', () => {
       expect(await jwt.verify(token, mockSecret)).toBeTruthy()
 
       // Decode and check contents
-      const decoded = jwt.decode(token) as UserPayload
+      const decoded = jwt.decode<UserPayload>(token)
 
       expect(decoded.payload.user).toHaveProperty('id', '123')
       expect(decoded.payload.user).toHaveProperty('email', 'test@example.com')
@@ -124,7 +125,7 @@ describe('JWT Utilities', () => {
       const token = await generateToken(mockUser, mockSecret)
 
       // Decode and check contents
-      const decoded = jwt.decode(token) as UserPayload
+      const decoded = jwt.decode<UserPayload>(token)
 
       expect(decoded.payload.user).not.toHaveProperty('passwordHash')
       expect(decoded.payload.user).not.toHaveProperty('googleId')

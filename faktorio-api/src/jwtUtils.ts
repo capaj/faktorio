@@ -1,5 +1,7 @@
-import jwt, { type JwtPayload } from '@tsndr/cloudflare-worker-jwt'
+import jwt, { type JwtData } from '@tsndr/cloudflare-worker-jwt'
 import { userT } from 'faktorio-db/schema'
+
+export type AuthTokenPayload = { user: typeof userT.$inferSelect }
 
 // Token expiration time in seconds (1 year)
 export const JWT_EXPIRATION = 60 * 60 * 24 * 365
@@ -7,12 +9,10 @@ export const JWT_EXPIRATION = 60 * 60 * 24 * 365
 export async function verifyAndDecodeToken(
   token: string,
   secret: string
-): Promise<JwtPayload | null> {
+): Promise<JwtData<AuthTokenPayload> | null> {
   try {
-    const isValid = await jwt.verify(token, secret)
-    if (isValid) {
-      return jwt.decode(token) as JwtPayload
-    }
+    // v4 returns undefined for invalid/malformed tokens; it only throws on misconfiguration
+    return (await jwt.verify<AuthTokenPayload>(token, secret)) ?? null
   } catch (error) {
     console.error(error)
   }
@@ -28,7 +28,7 @@ export async function extractUserFromAuthHeader(
   const token = authHeader.split(' ')[1]
   const jwtPayload = await verifyAndDecodeToken(token, jwtSecret)
 
-  return jwtPayload?.payload?.user as typeof userT.$inferSelect | undefined
+  return jwtPayload?.payload.user
 }
 
 export async function generateToken(
