@@ -16,9 +16,9 @@
     "@types/node": "^26.6.12",
     "@cloudflare/vitest-pool-workers": "^0.23.0",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "~5.1.2",
-    "wrangler": "^4.174.0"
+    "wrangler": "^4.176.0"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.3",
@@ -27,7 +27,7 @@
     "@sinclair/typebox": "^0.34.52",
     "drizzle-orm": "^0.45.4",
     "drizzle-typebox": "^0.3.3",
-    "elysia": "^1.4.32",
+    "elysia": "^1.4.33",
     "faktorio-db": "workspace:*"
   }
 }
